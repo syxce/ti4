@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060912">
+<title>Twilight Imperium Session 2026</title>
+<meta name="description" content="Anmeldung zur Spielrunde zwischen den Feiertagen: Platz und Volk sichern.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Twilight Imperium Session 2026">
+<meta property="og:description" content="Spielrunde zwischen den Feiertagen. Platz und Volk jetzt sichern.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='30,16 23,28 9,28 2,16 9,4 23,4' fill='%23e0ac48'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a game night among friends, but sober and imperial like the box
+   IDEA the TI4 galaxy setup itself: six home systems around Mecatol Rex, each seat a plastic colour
+   PICTURE large hex galaxy, home hexes light up in the seat colour with player initials
+   COLOUR deep space ground, pale ink, imperial gold, the six plastic colours for seats
+   TYPE Saira Condensed for titles + Saira for text
+   LAYOUT laptop: title band, map left with sign-up panel right, then seat list and chat; phone: stacked */
+:root{color-scheme:dark;--bg:#060912;--panel:#0d1322;--line:#24304a;--ink:#e6eaf3;--mute:#9aa6bf;--gold:#e0ac48;--gold2:#8a6420;--red:#d8423a;--blue:#3d7fe0;--green:#3fae5a;--yellow:#e6c838;--purple:#9a5bd6;--black:#5c6170;--orange:#e8823a;--pink:#e46aa6}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Saira Condensed",Saira,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:linear-gradient(180deg,#0b1428,#060912);border-bottom:1px solid var(--line);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,52px);color:var(--gold)}
+.sub{color:var(--mute);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:4px 28px;min-width:min(100%,420px)}
+.facts dt{color:var(--mute);font-size:13px}
+.facts dd{margin:0;font-family:"Saira Condensed";font-size:22px;font-weight:700}
+.main{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.fig{position:relative;min-height:min(78vw,560px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.panel h2{font-size:26px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Saira,sans-serif;color:var(--ink);background:#070c18;border:1px solid #33415f;border-radius:6px;padding:10px 12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:14px}
+.check input{width:20px;height:20px}
+button{font:600 16px Saira,sans-serif;min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--gold);background:var(--gold);color:#140c00;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(1px)}
+button.ghost{background:transparent;color:var(--gold)}
+button.small{min-height:34px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.seatpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seatpick button.opt{border-style:dashed}
+.seat.opt .n{opacity:.7}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rc{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:6px 12px;font-size:15px}
+.rc b{font-weight:600}
+.rc small{color:var(--mute);font-size:13px}
+.rc.mine{border-color:var(--gold);border-left-color:var(--c)}
+.roster .none{color:var(--mute);font-size:15px}
+.fac .tag{white-space:normal;display:inline-block;margin:2px 0 0 6px}
+.top .wrap>div:first-child{flex:1 1 380px}
+.facts{flex:0 1 480px}
+@media(max-width:420px){.seatpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seatpick button{background:#070c18;color:var(--ink);border:2px solid var(--c);text-align:left;font-size:14px;line-height:1.2}
+.seatpick button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 35%,#070c18)}
+.seatpick button:disabled{opacity:.35}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.msg{min-height:1.5em;font-size:14px;color:var(--gold);margin-top:10px}
+.warn{background:#2a1d08;border:1px solid var(--gold2);color:#f3d9a4;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.lower{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lower{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.seat{display:grid;grid-template-columns:14px 2.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.seat:first-of-type{border-top:0}
+.chip{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.seat .n{font-family:"Saira Condensed";font-weight:700;font-size:22px;color:var(--mute)}
+.seat .who{font-weight:600}
+.seat .fac{color:var(--mute);font-size:14px}
+.seat.free .who{color:var(--mute);font-weight:400}
+.tag{font-size:12px;border:1px solid var(--gold2);color:var(--gold);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.chat{display:flex;flex-direction:column;height:440px}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.m{background:#0a1020;border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:92%}
+.m.mine{align-self:flex-end;border-color:var(--gold2)}
+.m .h{font-size:13px;color:var(--mute)}
+.m .h b{color:var(--ink)}
+.m .t{white-space:pre-wrap;overflow-wrap:anywhere}
+.send{display:flex;gap:8px;margin-top:12px}
+.send input{flex:1}
+.empty{color:var(--mute);font-size:15px;margin:auto 0;text-align:center}
+.owner{margin-top:0}
+.hostband{padding-block:0 clamp(20px,3vw,40px)}
+.hostband:has(#ownerForm[hidden]){display:none}
+.owner .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0 16px}
+footer{color:var(--mute);font-size:13px}
+svg text{paint-order:stroke;stroke:#060912;stroke-width:4px}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none!important}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+[hidden]{{display:none!important}}
+body{{margin:0}}
+</style>
+</head>
+<body>
+
+
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Twilight Imperium<br>Session 2026</h1>
+    <p class="sub">Sechs feste Plätze, zwei optionale, ein Imperator. Melde dich mit deinem Aktivierungscode an.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Datum</dt><dd id="fDate">folgt</dd></div>
+    <div><dt>Beginn</dt><dd id="fTime">folgt</dd></div>
+    <div><dt>Ort</dt><dd id="fPlace">folgt</dd></div>
+    <div><dt>Belegt</dt><dd id="fCount">0 / 6</dd></div>
+  </dl>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div id="warn" class="warn" hidden></div>
+  <section class="main">
+    <div><div class="fig" id="map" aria-label="Galaxie mit den Plätzen am Tisch"></div>
+      <div class="roster" id="roster" aria-live="polite"></div></div>
+    <div class="panel" id="side">
+      <div id="gate">
+        <h2>Anmeldung</h2>
+        <p>Du hast vom Gastgeber einen Aktivierungscode bekommen. Gib ihn ein, um einen Platz am Tisch zu wählen und im Chat zu schreiben.</p>
+        <form id="codeForm">
+          <label for="code">Aktivierungscode</label>
+          <input id="code" autocomplete="off" autocapitalize="characters" placeholder="z. B. ABCD-1234">
+          <div class="row"><button type="submit">Freischalten</button></div>
+        </form>
+        <div class="msg" id="gateMsg"></div>
+      </div>
+      <form id="joinForm" hidden>
+        <h2 id="joinTitle">Platz wählen</h2>
+        <label for="nick">Dein Name am Tisch</label>
+        <input id="nick" maxlength="24" placeholder="z. B. Michi">
+        <label>Platz und Plastikfarbe</label>
+        <div class="seatpick" id="seatPick"></div>
+        <label for="faction">Volk</label>
+        <select id="faction"></select>
+        <label class="check"><input type="checkbox" id="newbie"> Ich spiele TI4 zum ersten Mal</label>
+        <div class="row">
+          <button type="submit" id="joinBtn">Platz belegen</button>
+          <button type="button" class="ghost" id="leaveBtn" hidden>Platz freigeben</button>
+        </div>
+        <div class="msg" id="joinMsg"></div>
+        <p class="note">Plätze 7 und 8 sind optional und finden nur unter Umständen statt, zum Beispiel wenn genug Leute zusagen und der Tisch reicht. Völker mit PoK stammen aus der Erweiterung. Die als optional markierten brauchen Erkundung oder Anführer, die wir nicht nutzen, und finden nur unter Umständen statt. Jedes Volk gibt es nur einmal. Wer zuerst einträgt, bekommt es. „Noch offen“ heißt: Ziehen am Spieltag.</p>
+      </form>
+    </div>
+  </section>
+</div></main>
+
+<div class="band hostband"><div class="wrap">
+  <form class="panel owner" id="ownerForm" hidden>
+    <h2>Eckdaten bearbeiten (nur Gastgeber)</h2>
+    <div class="grid">
+      <div><label for="eDate">Datum</label><input id="eDate" placeholder="Mo, 28. Dezember"></div>
+      <div><label for="eTime">Beginn</label><input id="eTime" placeholder="10:00 Uhr"></div>
+      <div><label for="ePlace">Ort</label><input id="ePlace" placeholder="Stephanskirchen"></div>
+    </div>
+    <div class="row"><button type="submit">Speichern</button></div>
+    <div class="msg" id="ownerMsg"></div>
+  </form>
+</div></div>
+
+<section class="band facband" id="voelker"><div class="wrap">
+  <div class="fhead">
+    <div>
+      <h2 class="fh">Die 24 Völker</h2>
+      <p class="sub">17 aus dem Grundspiel und 7 aus der Erweiterung Prophecy of Kings (PoK). Wie jedes Volk spielt, was es gut kann und wo es verwundbar ist.</p>
+      <p class="sub"><b>Unsere Regeln:</b> Grundspiel plus Mechs, Wurmloch-Nexus und die passenden Erweiterungsvölker. Ohne Erkundung, Relikte und Anführer.</p>
+    </div>
+    <div class="ffilter" role="group" aria-label="Nach Schwierigkeit filtern">
+      <button type="button" class="small" data-diff="0" aria-pressed="true">Alle</button>
+      <button type="button" class="small" data-diff="1" aria-pressed="false">Einsteiger</button>
+      <button type="button" class="small" data-diff="2" aria-pressed="false">Mittel</button>
+      <button type="button" class="small" data-diff="3" aria-pressed="false">Anspruchsvoll</button>
+      <button type="button" class="small" data-diff="4" aria-pressed="false">Nur PoK</button>
+      <button type="button" class="small" data-diff="5" aria-pressed="false">Passt zu unseren Regeln</button>
+    </div>
+  </div>
+  <div class="fgrid" id="fgrid"></div>
+  <p class="note">Emblem und Texte sind eigene Zusammenfassungen, keine Originalkarten. Die genauen Fähigkeiten stehen auf den Volksbögen im Spiel und im Twilight Imperium Wiki auf Fandom, zu dem jede Karte verlinkt.</p>
+</div></section>
+<style>
+.facband{border-top:1px solid var(--line);background:linear-gradient(180deg,#081022,#060912)}
+.fhead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.fh{font-size:clamp(30px,4vw,44px);color:var(--gold)}
+.ffilter{display:flex;flex-wrap:wrap;gap:6px}
+.ffilter button{background:transparent;color:var(--ink);border-color:#33415f}
+.ffilter button[aria-pressed=true]{background:var(--gold);color:#140c00;border-color:var(--gold)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.fc{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--fc);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.fc.taken{opacity:.72}
+.fc .top1{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.fc svg.em{width:64px;height:64px;display:block}
+.fc h3{font-size:22px}
+.fc .style{color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}
+.fc p{margin:0;font-size:15px;line-height:1.5}
+.fc dl{margin:0;display:grid;gap:6px}
+.fc dt{font-size:13px;font-weight:600}
+.fc dd{margin:0;font-size:14px;color:#c9d0de;line-height:1.45}
+.fc .plus{color:#7fd18f}.fc .minus{color:#f08a7e}
+.fc .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.dots{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
+.dots i{width:9px;height:9px;border-radius:50%;background:#2b3754;display:inline-block}
+.dots i.on{background:var(--gold)}
+.fc .who{font-size:13px;color:var(--gold)}
+.fimg{display:block;width:calc(100% + 36px);max-width:none;margin:-16px -18px 2px;aspect-ratio:16/10;object-fit:cover;background:#0a1020}
+.fup{display:flex;gap:6px;flex-wrap:wrap}
+.flink{color:var(--gold);font-size:14px;text-underline-offset:3px}
+.dep{font-size:12px;color:#f3b08a;border:1px dashed #a8643a;border-radius:4px;padding:1px 6px;display:inline-block;margin:4px 0 2px}
+.nodep{font-size:12px;color:#8fcf9c;margin:4px 0 2px}
+.flink:hover{color:#f6d58a}
+.fup button{min-height:32px;font-size:13px;padding:3px 10px}
+</style>
+<script>
+{
+const F=[
+ {id:"arborec",n:"Die Arborec",c:"#5fa84a",g:"tree",d:2,s:"Pflanzenwesen, die sich ausbreiten wie ein Wald",
+  p:"Die Arborec wachsen langsam, aber unaufhaltsam. Ihre Bodentruppen vermehren sich von selbst und können selbst Einheiten bauen, so entsteht überall Nachschub ohne große Raumdocks.",
+  plus:"Viel Infanterie zum Nulltarif, starke Verteidigung von Planeten, Produktion an vielen Orten.",
+  minus:"Wenig Tempo und Mobilität, schwache Wirtschaft und Diplomatie, man muss geduldig spielen."},
+ {id:"letnev",n:"Baronie von Letnev",c:"#b3363a",g:"shield",d:1,s:"Militärischer Adel mit der größten Flotte",
+  p:"Letnev setzt auf eine große, schwer gepanzerte Flotte. Mehr Schiffe pro System als andere und Handelswaren als Kampfreserve machen sie zu einer zähen Militärmacht.",
+  plus:"Große Flotte, robust im Kampf, gute Verteidigung, verzeiht Fehler.",
+  minus:"Kaum Handelsware, wenig Diplomatie, bei Technologie eher langsam."},
+ {id:"saar",n:"Clan von Saar",c:"#c98a3a",g:"ring",d:2,s:"Nomaden ohne festes Zuhause",
+  p:"Die Saar bauen ihre Raumdocks auf Schiffen statt auf Planeten und ziehen damit durch die Galaxie. Neue Planeten bringen ihnen zusätzlich Handelswaren.",
+  plus:"Sehr beweglich, schnelle Expansion, Produktion dort, wo sie gebraucht wird.",
+  minus:"Die mobilen Docks sind verwundbar, das Heimatsystem ist schwach, man muss ständig aufpassen."},
+ {id:"muaat",n:"Glut von Muaat",c:"#e2632b",g:"sun",d:2,s:"Feuervolk mit einer Kriegssonne ab Spielbeginn",
+  p:"Muaat startet mit einer Kriegssonne, der stärksten Einheit im Spiel. Dort können sie zusätzlich Schiffe herstellen, ohne ein Raumdock zu brauchen.",
+  plus:"Frühe militärische Drohung, die Nachbarn respektieren, flexible Schiffsproduktion.",
+  minus:"Sehr kleines Heimatsystem, schwache Wirtschaft, die Kriegssonne allein gewinnt keine Partie."},
+ {id:"hacan",n:"Emirate von Hacan",c:"#e0b23a",g:"coins",d:1,s:"Händlerfürsten mit vollen Taschen",
+  p:"Hacan lebt vom Handel. Sie bekommen mehr aus Handelsabsprachen heraus, können mit jedem Volk handeln und tauschen sogar Aktionskarten.",
+  plus:"Starke Wirtschaft, viele Handelswaren, beliebter Partner am Tisch.",
+  minus:"Militärisch eher schwach, abhängig von guten Beziehungen zu den Mitspielern."},
+ {id:"sol",n:"Föderation von Sol",c:"#3d7fe0",g:"star",d:1,s:"Die Menschheit, solide und vielseitig",
+  p:"Sol ist das klassische Einsteigervolk. Bessere Infanterie und Träger, ein zusätzlicher Befehlsmarker pro Runde und die Möglichkeit, Truppen direkt auf eigenen Planeten abzusetzen.",
+  plus:"Einfach zu spielen, flexibel, starke Bodentruppen, gute Logistik.",
+  minus:"Keine besonders auffällige Stärke, für Gegner gut berechenbar."},
+ {id:"creuss",n:"Geister von Creuss",c:"#6f8fe8",g:"spiral",d:3,s:"Wesen aus einer anderen Dimension",
+  p:"Creuss beginnt außerhalb der Galaxie und reist über eigene Wurmlöcher. Wer die Wurmlöcher geschickt nutzt, taucht überraschend überall auf.",
+  plus:"Enorme Mobilität, schwer einzuschätzen, sicheres Heimatsystem.",
+  minus:"Langsamer Start, kompliziert zu planen, braucht Erfahrung mit dem Spielbrett."},
+ {id:"l1z1x",n:"L1Z1X-Geist",c:"#8a99ad",g:"chip",d:2,s:"Kybernetische Erben des alten Imperiums",
+  p:"L1Z1X will den Thron zurück und hat die Feuerkraft dafür. Starke Schlachtschiffe, Bombardement aus dem All und eroberte Gebäude bleiben einfach stehen.",
+  plus:"Sehr stark im Kampf, gute Start-Technologien, übernimmt fremde Infrastruktur.",
+  minus:"Wenig Handelsware, macht sich schnell unbeliebt, Mitspieler verbünden sich gern dagegen."},
+ {id:"mentak",n:"Mentak-Koalition",c:"#4fb0a8",g:"blades",d:2,s:"Piraten und Freibeuter",
+  p:"Mentak lebt von den anderen. Sie schießen vor dem Kampf zuerst und plündern Handelswaren von Nachbarn, die gerade Geld bekommen.",
+  plus:"Starker erster Schlag, profitiert von reichen Nachbarn, unangenehm für alle.",
+  minus:"Schwaches Heimatsystem, wenig eigene Wirtschaft, braucht Ziele in der Nähe."},
+ {id:"naalu",n:"Naalu-Kollektiv",c:"#55c08c",g:"eye",d:2,s:"Telepathen, die immer zuerst handeln",
+  p:"Naalu kann in die Zukunft sehen und zieht jede Runde praktisch als Erster. Dazu kommen starke Jäger und die Möglichkeit, Angriffen auszuweichen.",
+  plus:"Bestes Timing am Tisch, starke Jäger, schwer zu überraschen.",
+  minus:"Jäger sind zerbrechlich, das Heimatsystem ist klein, man muss den Tempovorteil auch nutzen."},
+ {id:"nekro",n:"Nekro-Virus",c:"#9b2fa0",g:"virus",d:3,s:"Maschinenseuche, die Wissen stiehlt",
+  p:"Nekro forscht nicht wie die anderen, sondern stiehlt Technologien, indem es fremde Einheiten zerstört. Bei Abstimmungen im Rat darf es nicht mitreden.",
+  plus:"Kann jede Technologie bekommen, stark im Kampf, sehr eigene Spielweise.",
+  minus:"Keine Stimmen bei Abstimmungen, muss ständig angreifen, schwierig einzuschätzen."},
+ {id:"sardakk",n:"Sardakk N’orr",c:"#c4452f",g:"claws",d:1,s:"Insektenkrieger, für den Kampf geboren",
+  p:"Sardakk hat einen einfachen Plan: angreifen. Alle ihre Einheiten treffen besser, und ihre Bodentruppen sind die gefährlichsten der Galaxie.",
+  plus:"Bonus auf alle Kämpfe, einfach zu spielen, gefürchtet am Boden.",
+  minus:"Wenig Handel und Diplomatie, einseitig, bei langem Spiel fehlt die Wirtschaft."},
+ {id:"jolnar",n:"Universitäten von Jol-Nar",c:"#4aa3d9",g:"atom",d:2,s:"Gelehrte und Erfinder",
+  p:"Jol-Nar startet mit vier Technologien und forscht schneller als alle anderen. Dafür kämpfen ihre Einheiten schlechter.",
+  plus:"Beste Forschung, reiches Heimatsystem, starke Wirtschaft.",
+  minus:"Schwach im Kampf, beliebtes Ziel für Angreifer, braucht Schutz durch Technik."},
+ {id:"winnu",n:"Die Winnu",c:"#d9c26a",g:"crown",d:3,s:"Letzte Erben des gestürzten Imperiums",
+  p:"Die Winnu wollen nach Mecatol Rex, ihre alte Hauptstadt. Dort erhalten sie Vorteile, die andere nicht haben, und sie dürfen ihre Start-Technologie selbst wählen.",
+  plus:"Stark rund um Mecatol Rex, flexibler Start.",
+  minus:"Sehr schwaches Heimatsystem, gilt als eines der schwierigsten Völker."},
+ {id:"xxcha",n:"Königreich der Xxcha",c:"#7cb36a",g:"shell",d:2,s:"Diplomaten mit dickem Panzer",
+  p:"Xxcha gewinnt am Verhandlungstisch. Sie können Planeten friedlich übernehmen, Abstimmungen beeinflussen und sich gut verteidigen.",
+  plus:"Stark in der Politik, viele Stimmen, sicher gegen Angriffe.",
+  minus:"Langsam, wenig Offensivkraft, ist auf Diplomatie angewiesen."},
+ {id:"yin",n:"Yin-Bruderschaft",c:"#e7e2d4",g:"flame",d:3,s:"Fanatischer Orden aus Klonen",
+  p:"Yin bekehrt feindliche Truppen auf die eigene Seite und opfert eigene Schiffe, um Gegner gezielt zu treffen. Eine riskante, aber überraschende Spielweise.",
+  plus:"Kann Kämpfe kippen, schwer zu berechnen, stark in kleinen Gefechten.",
+  minus:"Schwache Wirtschaft, kleines Heimatsystem, braucht genaues Timing."},
+ {id:"yssaril",n:"Yssaril-Stämme",c:"#3f9e6e",g:"mask",d:2,s:"Spione und Strippenzieher",
+  p:"Yssaril hat immer eine Karte mehr in der Hand und kann Züge verzögern, um zu sehen, was die anderen tun. Ideal für Spieler, die gern abwarten und kontern.",
+  plus:"Viele Aktionskarten, kein Handkartenlimit, starkes Timing.",
+  minus:"Militärisch durchschnittlich, viel Planung, kann am Tisch ein Ärgernis werden."},
+ {id:"argent",x:1,n:"Argent Flight",c:"#e08a3c",g:"wing",d:2,s:"Geflügelte Krieger mit schnellen Schwärmen",
+  p:"Die Argent Flight setzen auf Zerstörer und Sperrfeuer. Treffer gegen feindliche Jäger können bei ihnen auf größere Schiffe überspringen, und ihre Start-Technologien wählen sie selbst.",
+  plus:"Starke Zerstörer, gefährlich gegen Jägerflotten, flexibler Start.",
+  minus:"Keine besondere Wirtschaft, braucht Kämpfe, um zu glänzen."},
+ {id:"empyrean",x:1,n:"Die Empyrean",c:"#b58ae8",g:"nebula",d:3,s:"Uralte Wesen aus Licht und Leere",
+  p:"Die Empyrean bewegen sich durch Nebel, wo andere festsitzen, und schmieden Bündnisse über Versprechen. Sie gewinnen eher durch Einfluss am Tisch als durch Gewalt.",
+  plus:"Einzigartige Beweglichkeit, starke Diplomatie, wertvoller Partner.",
+  minus:"Schwach in Kampf und Wirtschaft, braucht Verbündete, schwierig zu spielen."},
+ {id:"mahact",x:1,dep:"Anführer",n:"Mahact Gene-Sorcerers",c:"#d8a84a",g:"helix",d:3,s:"Gestürzte Genzauberer, die andere beherrschen",
+  p:"Mahact nimmt Befehlsmarker anderer Spieler in die eigene Flotte auf und nutzt dann deren Anführerfähigkeiten. Je mehr Gegner sie bezwingen, desto mächtiger werden sie.",
+  plus:"Große Flotte, nutzt fremde Fähigkeiten, sehr starkes Spätspiel.",
+  minus:"Komplex, macht sich Feinde, braucht Erfahrung mit allen Völkern."},
+ {id:"naazrokha",x:1,dep:"Erkundung und Relikte",n:"Naaz-Rokha-Allianz",c:"#8fb34a",g:"gear",d:2,s:"Zwei Völker, ein Bündnis aus Bastlern und Entdeckern",
+  p:"Die Naaz-Rokha sind die besten Entdecker der Galaxie. Sie erkunden Planeten gründlicher, sammeln Relikt-Fragmente und haben besonders starke Mechs.",
+  plus:"Erkundung und Relikte, starke Mechs, gute Flexibilität.",
+  minus:"Kein klarer Schwerpunkt im Kampf, lohnt sich vor allem mit viel Erkundung."},
+ {id:"nomad",x:1,dep:"Anführer",n:"Die Nomaden",c:"#d06a6a",g:"hourglass",d:2,s:"Ein Söldner aus der Zukunft mit drei Gesichtern",
+  p:"Die Nomaden haben gleich drei Agenten und eines der stärksten Flaggschiffe im Spiel. Bei Abstimmungen im Rat verdienen sie Handelswaren, wenn sie richtig tippen.",
+  plus:"Starkes Flaggschiff ab Spielbeginn, viele Agenten, vielseitig.",
+  minus:"Ohne Flaggschiff verwundbar, Wirtschaft nur durchschnittlich."},
+ {id:"titans",x:1,dep:"Erkundung",n:"Titanen von Ul",c:"#4fa3a0",g:"planet",d:2,s:"Schlafende Riesen in den Planeten selbst",
+  p:"Die Titanen erwecken ihre Planeten, die sich dann selbst verteidigen oder Schiffe bauen. Dazu kommen besonders starke Kreuzer.",
+  plus:"Sehr gute Verteidigung, starke Kreuzer, wachsende Planeten.",
+  minus:"Langsamer Start, eher defensiv, braucht Zeit zum Entfalten."},
+ {id:"cabal",x:1,n:"Vuil’raith Cabal",c:"#a33a4f",g:"maw",d:3,s:"Hungrige Wesen aus dem Riss zwischen den Welten",
+  p:"Die Cabal verschlingen zerstörte gegnerische Einheiten und bauen sie später als eigene wieder auf. Gravitationsrisse sind für sie Heimat statt Gefahr.",
+  plus:"Profitiert von jedem Kampf, nutzt Gravitationsrisse, schreckt Nachbarn ab.",
+  minus:"Riskantes Spiel mit Rissen, schwer zu planen, Nachbarn halten Abstand."}
+];
+const G={
+ tree:'<rect x="21" y="26" width="6" height="12" rx="1"/><circle cx="24" cy="17" r="8"/><circle cx="16" cy="22" r="6"/><circle cx="32" cy="22" r="6"/>',
+ shield:'<path d="M24 9l12 4v9c0 8-5 13-12 17-7-4-12-9-12-17v-9z"/>',
+ ring:'<circle cx="24" cy="24" r="10" fill="none" stroke-width="3.5"/><circle cx="24" cy="11" r="3.5"/><circle cx="35" cy="30.5" r="3.5"/><circle cx="13" cy="30.5" r="3.5"/>',
+ sun:'<circle cx="24" cy="24" r="8"/><g stroke-width="3" stroke-linecap="round"><path d="M24 8v4M24 36v4M8 24h4M36 24h4M12.7 12.7l2.8 2.8M32.5 32.5l2.8 2.8M12.7 35.3l2.8-2.8M32.5 15.5l2.8-2.8"/></g>',
+ coins:'<ellipse cx="24" cy="32" rx="11" ry="4"/><ellipse cx="24" cy="25" rx="11" ry="4"/><ellipse cx="24" cy="18" rx="11" ry="4"/>',
+ star:'<path d="M24 9l4.4 9.3 10.1 1.3-7.4 7 1.9 10L24 31.8l-9 4.8 1.9-10-7.4-7 10.1-1.3z"/>',
+ spiral:'<path d="M24 24m0-2a2 2 0 1 1-2 2 5 5 0 0 1 5-5 8 8 0 0 1 8 8 11 11 0 0 1-11 11 14 14 0 0 1-14-14" fill="none" stroke-width="3.2" stroke-linecap="round"/>',
+ chip:'<rect x="15" y="15" width="18" height="18" rx="2"/><g stroke-width="2.5"><path d="M19 10v5M24 10v5M29 10v5M19 33v5M24 33v5M29 33v5M10 19h5M10 24h5M10 29h5M33 19h5M33 24h5M33 29h5"/></g>',
+ blades:'<g stroke-width="3.2" stroke-linecap="round"><path d="M13 13l20 20M35 13L15 33"/><path d="M11 30l6 6M37 30l-6 6" stroke-width="4"/></g>',
+ eye:'<path d="M8 24c5-8 11-11 16-11s11 3 16 11c-5 8-11 11-16 11S13 32 8 24z" fill="none" stroke-width="3"/><circle cx="24" cy="24" r="5"/>',
+ virus:'<circle cx="24" cy="24" r="8"/><g stroke-width="2.5" stroke-linecap="round"><path d="M24 9v6M24 33v6M9 24h6M33 24h6M13.4 13.4l4.2 4.2M30.4 30.4l4.2 4.2M13.4 34.6l4.2-4.2M30.4 17.6l4.2-4.2"/></g>',
+ claws:'<g stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M14 36c0-10 3-18 8-24M22 37c0-9 2-17 6-23M30 37c0-8 2-14 6-19"/></g>',
+ atom:'<g fill="none" stroke-width="2.5"><ellipse cx="24" cy="24" rx="15" ry="6"/><ellipse cx="24" cy="24" rx="15" ry="6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="15" ry="6" transform="rotate(-60 24 24)"/></g><circle cx="24" cy="24" r="3.5"/>',
+ crown:'<path d="M11 33l-2-17 8 7 7-11 7 11 8-7-2 17z"/><rect x="11" y="35" width="26" height="4" rx="1"/>',
+ shell:'<path d="M24 10l12 7v14l-12 7-12-7V17z" fill="none" stroke-width="3"/><path d="M24 18l6 3.5v7L24 32l-6-3.5v-7z"/>',
+ flame:'<path d="M24 8c3 7 10 10 10 19a10 10 0 0 1-20 0c0-5 3-8 5-10 0 4 2 6 4 6-1-6 0-10 1-15z"/>',
+ wing:'<path d="M8 30c8-1 14-6 18-16 1 6 0 10-2 13 4-3 8-4 13-4-3 6-9 10-17 10-4 0-8-1-12-3z"/>',
+ nebula:'<circle cx="24" cy="24" r="5"/><g fill="none" stroke-width="2.5" stroke-dasharray="4 3"><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="15"/></g>',
+ helix:'<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M17 9c0 10 14 10 14 20s-14 10-14 10M31 9c0 10-14 10-14 20s14 10 14 10"/></g><g stroke-width="2"><path d="M19 14h10M19 34h10M20 24h8"/></g>',
+ gear:'<path d="M22 8h4l1 4 4 2 4-2 3 3-2 4 2 4 4 1v4l-4 1-2 4 2 4-3 3-4-2-4 2-1 4h-4l-1-4-4-2-4 2-3-3 2-4-2-4-4-1v-4l4-1 2-4-2-4 3-3 4 2 4-2z"/><circle cx="24" cy="24" r="5" fill="#0d1322"/>',
+ hourglass:'<path d="M14 9h20v3c0 6-6 9-8 12 2 3 8 6 8 12v3H14v-3c0-6 6-9 8-12-2-3-8-6-8-12z"/>',
+ planet:'<circle cx="24" cy="24" r="9"/><ellipse cx="24" cy="24" rx="17" ry="5" fill="none" stroke-width="2.5" transform="rotate(-20 24 24)"/>',
+ maw:'<circle cx="24" cy="24" r="14" fill="none" stroke-width="3"/><path d="M14 20l4 5 3-5 3 5 3-5 3 5 4-5v6c-3 4-6 6-10 6s-7-2-10-6z"/>',
+ mask:'<path d="M8 19c5-3 11-3 16 1 5-4 11-4 16-1-1 9-6 13-11 13-3 0-4-2-5-4-1 2-2 4-5 4-5 0-10-4-11-13z"/><circle cx="17" cy="22" r="2.3" fill="#0d1322"/><circle cx="31" cy="22" r="2.3" fill="#0d1322"/>'
+};
+const emblem=f=>`<svg class="em" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1.5l19.5 11.25v22.5L24 46.5 4.5 35.25v-22.5z" fill="${f.c}" fill-opacity=".16" stroke="${f.c}" stroke-width="1.5"/><g fill="${f.c}" stroke="${f.c}">${G[f.g]}</g></svg>`;
+const DL=["","Einsteiger","Mittel","Anspruchsvoll"];
+const EN={arborec:"The Arborec",letnev:"The Barony of Letnev",saar:"The Clan of Saar",muaat:"The Embers of Muaat",hacan:"The Emirates of Hacan",sol:"The Federation of Sol",creuss:"The Ghosts of Creuss",l1z1x:"The L1Z1X Mindnet",mentak:"The Mentak Coalition",naalu:"The Naalu Collective",nekro:"The Nekro Virus",sardakk:"Sardakk N'orr",jolnar:"The Universities of Jol-Nar",winnu:"The Winnu",xxcha:"The Xxcha Kingdom",yin:"The Yin Brotherhood",yssaril:"The Yssaril Tribes",argent:"The Argent Flight",empyrean:"The Empyrean",mahact:"The Mahact Gene-Sorcerers",naazrokha:"The Naaz-Rokha Alliance",nomad:"The Nomad",titans:"The Titans of Ul",cabal:"The Vuil'raith Cabal"};
+const REF=f=>"https://twilight-imperium.fandom.com/wiki/Special:Search?go=Go&query="+encodeURIComponent(EN[f.id]||f.n);
+let taken={},diff=0,imgs={},canUp=false,upTarget=null;
+const okId=v=>typeof v==="string"&&/^[0-9a-f]{32}$/.test(v);
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ document.getElementById("fgrid").innerHTML=F.filter(f=>!diff||(diff===4?f.x:diff===5?!f.dep:f.d===diff)).map(f=>{const t=taken[f.id];
+  const im=okId(imgs[f.id])?imgs[f.id]:null;
+  return `<article class="fc ${t&&!t.mine?"taken":""}" style="--fc:${f.c}">
+   ${im?`<img class="fimg" src="/_blob/${im}" alt="${e(f.n)}" loading="lazy" onerror="this.remove()">`:""}
+   <div class="top1">${emblem(f)}<div><h3>${e(f.n)}${f.x?'<span class="tag">PoK</span>':""}</h3>${f.dep?'<div class="dep">Optional: braucht '+e(f.dep)+', die wir nicht nutzen</div>':f.x?'<div class="nodep">Passt zu unseren Regeln</div>':""}<div class="style">${e(f.s)}</div></div></div>
+   <p>${e(f.p)}</p>
+   <a class="flink" href="${REF(f)}" target="_blank" rel="noopener">Im TI4-Wiki ansehen (englisch)</a>
+   ${false?`<div class="fup"><button type="button" class="ghost" data-fup="${f.id}">${im?"Bild ersetzen":"Bild hochladen"}</button>${im?`<button type="button" class="ghost" data-fdel="${f.id}">Bild entfernen</button>`:""}</div>`:""}
+   <dl><div><dt class="plus">Stärken</dt><dd>${e(f.plus)}</dd></div><div><dt class="minus">Schwächen</dt><dd>${e(f.minus)}</dd></div></dl>
+   <div class="foot"><span class="dots" title="Schwierigkeit">${[1,2,3].map(i=>`<i class="${i<=f.d?"on":""}"></i>`).join("")} ${DL[f.d]}</span>
+   ${t?`<span class="who">${t.mine?"Dein Volk":"Gewählt von "+e(t.nick)}</span>`:`<button type="button" class="small ghost" data-fpick="${f.id}">Dieses Volk wählen</button>`}</div></article>`}).join("");
+}
+document.getElementById("fgrid").addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-fpick]");if(b)document.dispatchEvent(new CustomEvent("ti4-pick",{detail:b.dataset.fpick}));
+ });
+document.querySelector(".ffilter").addEventListener("click",ev=>{const b=ev.target.closest("[data-diff]");if(!b)return;diff=+b.dataset.diff;
+ document.querySelectorAll(".ffilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+window.ti4MarkTaken=m=>{const k=JSON.stringify(m);if(k===JSON.stringify(taken))return;taken=m;render()};
+render();
+}
+</script>
+
+
+<section class="band"><div class="wrap lower">
+  <div class="panel">
+    <h2>Sitzordnung</h2>
+    <div id="seatList"></div>
+  </div>
+  <div class="panel chat">
+    <h2>Funkverkehr</h2>
+    <div class="log" id="log"><p class="empty">Noch keine Nachrichten.</p></div>
+    <form class="send" id="chatForm">
+      <input id="chatIn" maxlength="600" placeholder="Nachricht an alle" autocomplete="off">
+      <button type="submit" id="chatBtn">Senden</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Fan-Seite für eine private Spielrunde. Gastgeber geben oben ihren Gastgeber-Code ein. Twilight Imperium ist ein Spiel von Fantasy Flight Games.</div></footer>
+
+
+<script>
+{
+const SEATS=[
+ {n:1,name:"Rot",c:"--red",q:0,r:-3},{n:2,name:"Blau",c:"--blue",q:3,r:-3},{n:3,name:"Grün",c:"--green",q:3,r:0},
+ {n:4,name:"Gelb",c:"--yellow",q:0,r:3},{n:5,name:"Lila",c:"--purple",q:-3,r:3},{n:6,name:"Schwarz",c:"--black",q:-3,r:0},
+ {n:7,name:"Orange",c:"--orange",q:4,r:-2,opt:true},{n:8,name:"Pink",c:"--pink",q:-4,r:2,opt:true}];
+const OPT_NOTE="Optional, findet nur unter Umständen statt";
+const FACTIONS=[
+ ["any","Noch offen (Ziehen am Spieltag)"],["arborec","Die Arborec · Wachstum"],["letnev","Baronie von Letnev · Flotte"],
+ ["saar","Clan von Saar · mobile Raumdocks"],["muaat","Glut von Muaat · Kriegssonne"],["hacan","Emirate von Hacan · Handel"],
+ ["sol","Föderation von Sol · Infanterie"],["creuss","Geister von Creuss · Wurmlöcher"],["l1z1x","L1Z1X-Geist · Schlachtschiffe"],
+ ["mentak","Mentak-Koalition · Piraterie"],["naalu","Naalu-Kollektiv · Initiative 0"],["nekro","Nekro-Virus · Technologie stehlen"],
+ ["sardakk","Sardakk N’orr · Bodenkampf"],["jolnar","Universitäten von Jol-Nar · Forschung"],["winnu","Die Winnu · Mecatol Rex"],
+ ["xxcha","Königreich der Xxcha · Diplomatie"],["yin","Yin-Bruderschaft · Indoktrination"],["yssaril","Yssaril-Stämme · Aktionskarten"],
+ ["argent","Argent Flight · Zerstörer (PoK)"],["empyrean","Die Empyrean · Nebel und Bündnisse (PoK)"],["cabal","Vuil’raith Cabal · Gravitationsrisse (PoK)"],
+ ["mahact","Mahact Gene-Sorcerers (optional)"],["naazrokha","Naaz-Rokha-Allianz (optional)"],["nomad","Die Nomaden (optional)"],["titans","Titanen von Ul (optional)"]];
+const facName=id=>{const f=FACTIONS.find(x=>x[0]===id);return f?f[1].split(" · ")[0]:"Noch offen"};
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const norm=v=>String(v||"").trim().toUpperCase().replace(/\s+/g,"");
+let api=null,uid=null,isHost=false,unlocked=false,started=false;
+let seats={},msgs=[],event={},pick=null,prefilled=false;
+
+function mySeat(){for(const k in seats)if(seats[k].uid&&seats[k].uid===uid)return +k;return null}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function warn(t){$("warn").textContent=t;$("warn").hidden=!t}
+
+/* ---------- Galaxie ---------- */
+const map=$("map");
+function hexPts(cx,cy,s){let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i;p.push((cx+s*Math.cos(a)).toFixed(1)+","+(cy+s*Math.sin(a)).toFixed(1))}return p.join(" ")}
+function drawMap(){
+ const W=map.clientWidth,H=map.clientHeight;if(!W||!H)return;
+ const s=Math.min(W/14.2,H/12.4),cx=W/2,cy=H/2,R3=Math.sqrt(3);
+ const pos=(q,r)=>[cx+s*1.5*q,cy+s*R3*(r+q/2)];
+ let seed=7,rnd=()=>(seed=seed*16807%2147483647)/2147483647,stars="";
+ for(let i=0;i<140;i++)stars+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.15).toFixed(2)}"/>`;
+ let hex="";
+ for(let q=-3;q<=3;q++)for(let r=Math.max(-3,-q-3);r<=Math.min(3,-q+3);r++){
+  if(SEATS.some(x=>x.q===q&&x.r===r))continue;
+  const [x,y]=pos(q,r),center=q===0&&r===0;
+  hex+=`<polygon points="${hexPts(x,y,s*.96)}" fill="${center?"#2a1f08":"#0c1426"}" stroke="${center?css("--gold"):"#22304d"}" stroke-width="${center?2:1}"/>`;
+  if(center)hex+=`<circle cx="${x}" cy="${y}" r="${s*.38}" fill="url(#mec)"/>`+(s<44?"":`<text x="${x}" y="${y+s*.72}" text-anchor="middle" font-size="${Math.max(11,s*.22)}" fill="${css("--gold")}" font-family="Saira Condensed">MECATOL REX</text>`);
+ }
+ const mine=mySeat();
+ const homes=SEATS.map(st=>{
+  const [x,y]=pos(st.q,st.r),d=seats[st.n],col=css(st.c),taken=!!(d&&d.uid);
+  const init=taken?(d.nick||"?").trim().slice(0,2).toUpperCase():"";
+  const sel=(pick===st.n&&!taken)||(taken&&st.n===mine);
+  const fs=Math.max(12,s*.34);
+  return `<g data-seat="${st.n}" style="cursor:pointer" role="button" aria-label="Platz ${st.n} ${st.name}">
+   <polygon points="${hexPts(x,y,s*.96)}" fill="${taken?col:"#0c1426"}" fill-opacity="${taken?(st.opt?.55:.85):1}" stroke="${col}" stroke-width="${sel?5:3}" ${st.opt?'stroke-dasharray="6 5"':""} ${taken||st.opt?"":`class="pulse"`}/>
+   ${taken?`<polygon points="${hexPts(x,y,s*.96)}" fill="url(#shade)"/>`:""}
+   <text x="${x}" y="${y-s*.08}" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="${fs*1.3}" fill="${taken?"#fff":col}">${taken?esc(init):st.n}</text>
+   <text x="${x}" y="${y+fs*.95}" text-anchor="middle" font-size="${Math.max(11,fs*.62)}" fill="${taken?"#fff":"#9aa6bf"}">${taken?esc((d.nick||"").length>11?d.nick.slice(0,10)+"…":d.nick):(st.opt?"optional":"frei")}</text></g>`}).join("");
+ map.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs>
+  <radialGradient id="mec"><stop offset="0" stop-color="#f6d58a"/><stop offset="1" stop-color="#9c6a1c"/></radialGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+ </defs>${stars}${hex}${homes}</svg>`;
+}
+map.addEventListener("click",e=>{const g=e.target.closest("[data-seat]");if(!g)return;const n=+g.dataset.seat;
+ if(seats[n]&&seats[n].uid&&seats[n].uid!==uid)return;pick=n;renderForm();drawMap();if(unlocked)$("nick").focus()});
+const ro=new ResizeObserver(drawMap);ro.observe(map);
+
+/* ---------- Rendering ---------- */
+function renderSeats(){
+ const fix=SEATS.filter(s=>!s.opt&&seats[s.n]).length,opt=SEATS.filter(s=>s.opt&&seats[s.n]).length;
+ $("fCount").textContent=fix+" / 6"+(opt?" +"+opt:"");
+ const on=SEATS.filter(st=>seats[st.n]);
+ $("roster").innerHTML=on.length?'<span class="none">Angemeldet:</span>'+on.map(st=>{const d=seats[st.n];
+  return `<span class="rc ${d.uid===uid?"mine":""}" style="--c:var(${st.c})"><b>${esc(d.nick||"Unbenannt")}</b><small>Platz ${st.n} · ${esc(facName(d.faction))}</small></span>`}).join(""):'<span class="none">Noch niemand angemeldet. Sei der Erste!</span>';
+ $("seatList").innerHTML=SEATS.map(st=>{const d=seats[st.n],t=!!d;
+  return `<div class="seat ${t?"":"free"} ${st.opt?"opt":""}" style="--c:var(${st.c})"><span class="chip"></span><span class="n">${st.n}</span>
+   <div><div class="who">${t?esc(d.nick||"Unbenannt")+(d.newbie?'<span class="tag">Neuling</span>':""):"Frei"}</div>
+   <div class="fac">${st.name}${t?" · "+esc(facName(d.faction)):""}${st.opt?'<span class="tag">'+OPT_NOTE+'</span>':""}</div></div>
+   ${t&&isHost&&d.uid!==uid?`<button class="small ghost" data-kick="${st.n}">Entfernen</button>`:"<span></span>"}</div>`}).join("");
+ const m={};for(const k in seats){const d=seats[k];if(d.faction&&d.faction!=="any")m[d.faction]={nick:d.nick||"?",mine:d.uid===uid}}
+ window.ti4MarkTaken?.(m);
+}
+function renderForm(){
+ $("gate").hidden=unlocked;$("joinForm").hidden=!unlocked;
+ if(!unlocked)return;
+ const mine=mySeat();if(pick==null)pick=mine;
+ $("joinTitle").textContent=mine?"Dein Platz":"Platz wählen";
+ $("joinBtn").textContent=mine?"Änderungen speichern":"Platz belegen";
+ $("leaveBtn").hidden=!mine;
+ $("seatPick").innerHTML=SEATS.map(st=>{const d=seats[st.n],other=d&&d.uid!==uid;
+  return `<button type="button" class="${st.opt?"opt":""}" style="--c:var(${st.c})" data-pick="${st.n}" aria-pressed="${pick===st.n}" ${other?"disabled":""}>${st.n} · ${st.name}<br><small>${other?esc(d.nick):(st.opt?"optional":"frei")}</small></button>`}).join("");
+ const takenF=new Set(Object.values(seats).filter(d=>d.uid!==uid&&d.faction!=="any").map(d=>d.faction));
+ const cur=$("faction").value||(mine&&seats[mine].faction)||"any";
+ $("faction").innerHTML=FACTIONS.map(([id,l])=>`<option value="${id}" ${takenF.has(id)?"disabled":""}>${esc(l)}${takenF.has(id)?" (vergeben)":""}</option>`).join("");
+ $("faction").value=takenF.has(cur)?"any":cur;
+}
+function renderChat(){
+ const log=$("log"),atEnd=log.scrollHeight-log.scrollTop-log.clientHeight<40;
+ $("chatIn").disabled=$("chatBtn").disabled=!unlocked;
+ $("chatIn").placeholder=unlocked?"Nachricht an alle":"Erst mit Aktivierungscode freischalten";
+ if(!msgs.length){log.innerHTML='<p class="empty">Noch keine Nachrichten.</p>';return}
+ log.innerHTML=msgs.map(m=>{const t=new Date(m.at);
+  return `<div class="m ${m.uid===uid?"mine":""}"><div class="h"><b>${esc(m.nick||"Jemand")}</b> · ${t.toLocaleDateString("de-DE",{day:"numeric",month:"short"})} ${t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}</div><div class="t">${esc(m.text)}</div></div>`}).join("");
+ if(atEnd)log.scrollTop=log.scrollHeight;
+}
+function renderEvent(){
+ $("fDate").textContent=event.date||"folgt";$("fTime").textContent=event.time||"folgt";$("fPlace").textContent=event.place||"folgt";
+ $("ownerForm").hidden=!isHost;
+ if(isHost&&!$("ownerForm").contains(document.activeElement)){$("eDate").value=event.date||"";$("eTime").value=event.time||"";$("ePlace").value=event.place||""}
+}
+function renderAll(){drawMap();renderSeats();if(!$("joinForm").contains(document.activeElement))renderForm();renderEvent();renderChat()}
+
+$("seatPick").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b||b.disabled)return;pick=+b.dataset.pick;renderForm();drawMap()});
+document.addEventListener("ti4-pick",e=>{const id=e.detail;
+ if(!unlocked){$("gateMsg").textContent="Erst den Aktivierungscode eingeben, dann kannst du das Volk wählen.";$("side").scrollIntoView({behavior:"smooth",block:"center"});$("code").focus({preventScroll:true});return}
+ const o=$("faction").querySelector(`option[value="${id}"]`);if(!o||o.disabled)return;
+ $("faction").value=id;$("joinMsg").textContent=mySeat()?"Volk übernommen. Jetzt „Änderungen speichern“ drücken.":"Volk übernommen. Jetzt Platz wählen und belegen.";
+ $("side").scrollIntoView({behavior:"smooth",block:"center"})});
+
+/* ---------- Code ---------- */
+async function activate(code,quiet){
+ const r=await api.activate(norm(code));
+ if(r.host)isHost=true;
+ if(r.player||r.host){unlocked=true;renderAll();return true}
+ if(!quiet)$("gateMsg").textContent="Dieser Code stimmt nicht. Groß- und Kleinschreibung ist egal.";
+ return false;
+}
+$("codeForm").addEventListener("submit",async e=>{e.preventDefault();if(!api){$("gateMsg").textContent="Verbindung wird noch aufgebaut …";return}
+ const v=$("code").value;if(!v.trim())return;$("gateMsg").textContent="Wird geprüft …";
+ try{if(await activate(v)){$("gateMsg").textContent="";$("code").value="";$("nick").focus()}}
+ catch(err){$("gateMsg").textContent="Prüfen hat nicht geklappt. Bitte nochmal versuchen."}});
+async function tryHash(){const h=decodeURIComponent((location.hash||"").slice(1));
+ if(!h||!api||(unlocked&&isHost))return;
+ try{if(await activate(h,true))$("joinMsg").textContent="Freigeschaltet über deinen Einladungslink."}catch(x){}}
+window.addEventListener("hashchange",tryHash);
+
+/* ---------- Platz ---------- */
+$("joinForm").addEventListener("submit",async e=>{e.preventDefault();const m=$("joinMsg");
+ const nick=$("nick").value.trim().slice(0,24);if(!nick){m.textContent="Bitte gib einen Namen ein.";return}
+ if(!pick){m.textContent="Bitte wähle einen Platz auf der Karte oder hier oben.";return}
+ const faction=$("faction").value,newbie=$("newbie").checked;
+ if(faction!=="any"&&Object.values(seats).some(d=>d.uid!==uid&&d.faction===faction)){m.textContent="Das Volk hat gerade jemand anderes genommen.";return}
+ $("joinBtn").disabled=true;m.textContent="Wird gespeichert …";
+ try{await api.claimSeat(pick,{nick,faction,newbie},mySeat());try{localStorage.setItem("ti4-nick",nick)}catch(x){}
+  m.textContent="Gespeichert. Platz "+pick+" gehört dir."}
+ catch(err){m.textContent=err&&err.message==="taken"?"Platz "+pick+" ist schon belegt.":"Speichern hat nicht geklappt. Bitte nochmal versuchen."}
+ finally{$("joinBtn").disabled=false}});
+$("leaveBtn").addEventListener("click",async()=>{const b=$("leaveBtn"),s=mySeat();if(!s)return;
+ if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Wirklich freigeben?";return}
+ b.dataset.sure="";b.textContent="Platz freigeben";
+ try{await api.removeSeat(s);pick=null;$("joinMsg").textContent="Platz freigegeben."}catch(x){$("joinMsg").textContent="Hat nicht geklappt."}});
+$("seatList").addEventListener("click",async e=>{const b=e.target.closest("[data-kick]");if(!b)return;
+ if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sicher?";return}
+ try{await api.removeSeat(+b.dataset.kick)}catch(x){warn("Entfernen hat nicht geklappt.")}});
+
+/* ---------- Chat ---------- */
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();const t=$("chatIn").value.trim();if(!t||!unlocked)return;
+ const s=mySeat();let nick=s?seats[s].nick:$("nick").value.trim();
+ if(!nick)try{nick=localStorage.getItem("ti4-nick")||""}catch(x){}
+ $("chatBtn").disabled=true;
+ try{await api.sendChat(t.slice(0,600),(nick||"Gast").slice(0,24));$("chatIn").value=""}
+ catch(err){warn("Nachricht konnte nicht gesendet werden.")}
+ finally{$("chatBtn").disabled=false;$("chatIn").focus()}});
+
+/* ---------- Eckdaten ---------- */
+$("ownerForm").addEventListener("submit",async e=>{e.preventDefault();
+ try{await api.saveEvent({date:$("eDate").value.trim().slice(0,40),time:$("eTime").value.trim().slice(0,40),place:$("ePlace").value.trim().slice(0,80)});$("ownerMsg").textContent="Gespeichert.";document.activeElement.blur()}
+ catch(x){$("ownerMsg").textContent="Speichern hat nicht geklappt."}});
+
+/* ---------- Start ---------- */
+async function start(a){
+ if(started)return;started=true;api=a;
+ try{
+  const me=await api.ready();uid=me.uid;isHost=me.host;unlocked=me.player||me.host;
+  try{const n=localStorage.getItem("ti4-nick");if(n&&!$("nick").value)$("nick").value=n}catch(x){}
+  api.watchSeats(v=>{seats=v;const s=mySeat();
+    if(s&&!prefilled){prefilled=true;$("nick").value=seats[s].nick;$("newbie").checked=!!seats[s].newbie;$("faction").value=seats[s].faction;pick=s}
+    warn("");renderAll()},()=>warn("Die Anmeldungen lassen sich gerade nicht laden."));
+  api.watchChat(v=>{msgs=v;renderChat()},()=>{});
+  api.watchEvent(v=>{event=v||{};renderEvent()},()=>{});
+  renderAll();tryHash();
+ }catch(err){warn("Verbindung zur Datenbank fehlgeschlagen. Bitte Seite neu laden.")}
+}
+renderAll();
+if(window.ti4api)start(window.ti4api);else document.addEventListener("ti4-api",e=>start(e.detail));
+setTimeout(()=>{if(!api)warn(window.ti4setup||"Die Verbindung zur Datenbank wird noch aufgebaut …")},6000);
+}
+</script>
+<script type="module" src="db.js"></script>
+</body>
+</html>
